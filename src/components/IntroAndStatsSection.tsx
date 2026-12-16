@@ -111,6 +111,10 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
                 <img
                   src="/images/yash-photo.png"
                   alt="Yash Verma"
+                  width={240}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>

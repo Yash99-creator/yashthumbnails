@@ -50,13 +50,22 @@ const ThumbnailImageCard: React.FC<{ src: string; alt: string; className?: strin
   <div
     className={`relative aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-[#0E2442] shadow-[0_14px_35px_rgba(0,0,0,0.45)] ${className}`}
   >
-    <img src={src} alt={alt} className="h-full w-full object-cover" />
+    <img
+      src={src}
+      alt={alt}
+      width={1280}
+      height={720}
+      loading="eager"
+      decoding="async"
+      className="h-full w-full object-cover"
+    />
     <div className="pointer-events-none absolute inset-0 rounded-lg shadow-[inset_0_0_20px_rgba(0,0,0,0.45)]" />
   </div>
 );
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const rafRef = useRef<number>(0);
   const prefersReduced = useReducedMotion();
 
   const rawMouseX = useMotionValue(0);
@@ -108,11 +117,15 @@ export const HeroSection: React.FC = () => {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    rawMouseX.set(Math.max(-1, Math.min(1, nx)));
-    rawMouseY.set(Math.max(-1, Math.min(1, ny)));
+    const { clientX, clientY, currentTarget } = e;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = currentTarget.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+      rawMouseX.set(Math.max(-1, Math.min(1, nx)));
+      rawMouseY.set(Math.max(-1, Math.min(1, ny)));
+    });
   };
 
   const handleMouseLeave = () => {
@@ -146,7 +159,7 @@ export const HeroSection: React.FC = () => {
                 scale: leftScale,
               }
         }
-        className="hidden md:grid md:absolute md:top-[14%] md:left-0 md:z-10 w-[32%] lg:w-[34%] xl:w-[35%] grid-cols-2 gap-3 will-change-transform"
+        className="hidden md:grid md:absolute md:top-[14%] md:left-0 md:z-10 w-[32%] lg:w-[34%] xl:w-[35%] grid-cols-2 gap-3 transform-gpu will-change-transform"
       >
         <div className="flex flex-col gap-3">
           {LEFT_COL_1.map((item) => (
@@ -176,7 +189,7 @@ export const HeroSection: React.FC = () => {
                 scale: rightScale,
               }
         }
-        className="hidden md:grid md:absolute md:top-[14%] md:right-0 md:z-10 w-[32%] lg:w-[34%] xl:w-[35%] grid-cols-2 gap-3 will-change-transform"
+        className="hidden md:grid md:absolute md:top-[14%] md:right-0 md:z-10 w-[32%] lg:w-[34%] xl:w-[35%] grid-cols-2 gap-3 transform-gpu will-change-transform"
       >
         <div className="flex flex-col gap-3 pt-6">
           {RIGHT_COL_1.map((item) => (
@@ -238,6 +251,10 @@ export const HeroSection: React.FC = () => {
           <img
             src="/images/desk-cutout.png"
             alt="Yash Verma at editing desk"
+            width={540}
+            height={420}
+            loading="eager"
+            decoding="async"
             className="w-[420px] md:w-[540px] h-auto object-contain mx-auto relative z-20 -mt-4"
           />
 
@@ -370,6 +387,10 @@ export const HeroSection: React.FC = () => {
               <img
                 src="/images/desk-cutout.png"
                 alt="Yash Verma at editing desk"
+                width={400}
+                height={310}
+                loading="eager"
+                decoding="async"
                 className="block h-auto w-full object-contain"
               />
 

@@ -1,16 +1,43 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar, type ActivePage } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { IntroAndStatsSection } from './components/IntroAndStatsSection';
-import { CreatorsCarouselSection } from './components/CreatorsCarouselSection';
-import { ProcessSection } from './components/ProcessSection';
-import { ServicesSection } from './components/ServicesSection';
-import { InternetPresenceSection } from './components/InternetPresenceSection';
-import { FaqSection } from './components/FaqSection';
-import { InquiryFormSection } from './components/InquiryFormSection';
-import { Footer } from './components/Footer';
-import { WorkPage } from './components/WorkPage';
-import { PortfolioGallerySection } from './components/PortfolioGallerySection';
+
+const IntroAndStatsSection = lazy(() =>
+  import('./components/IntroAndStatsSection').then((m) => ({ default: m.IntroAndStatsSection }))
+);
+const PortfolioGallerySection = lazy(() =>
+  import('./components/PortfolioGallerySection').then((m) => ({
+    default: m.PortfolioGallerySection,
+  }))
+);
+const CreatorsCarouselSection = lazy(() =>
+  import('./components/CreatorsCarouselSection').then((m) => ({
+    default: m.CreatorsCarouselSection,
+  }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const InternetPresenceSection = lazy(() =>
+  import('./components/InternetPresenceSection').then((m) => ({
+    default: m.InternetPresenceSection,
+  }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const InquiryFormSection = lazy(() =>
+  import('./components/InquiryFormSection').then((m) => ({ default: m.InquiryFormSection }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
+const WorkPage = lazy(() =>
+  import('./components/WorkPage').then((m) => ({ default: m.WorkPage }))
+);
 
 export function App() {
   const [activePage, setActivePage] = useState<ActivePage>('home');
@@ -70,23 +97,29 @@ export function App() {
 
       <main>
         {activePage === 'work' ? (
-          <WorkPage />
+          <Suspense fallback={<div className="min-h-screen bg-[#F4F6F9]" />}>
+            <WorkPage />
+          </Suspense>
         ) : (
           <>
             <HeroSection />
-            <IntroAndStatsSection onOpenWork={() => handleNavigate('work', '#work-hero')} />
-            <PortfolioGallerySection id="portfolio-gallery" initialCount={9} />
-            <CreatorsCarouselSection />
-            <ProcessSection />
-            <ServicesSection />
-            <InternetPresenceSection />
-            <FaqSection />
-            <InquiryFormSection />
+            <Suspense fallback={<div className="min-h-[400px] bg-white" />}>
+              <IntroAndStatsSection onOpenWork={() => handleNavigate('work', '#work-hero')} />
+              <PortfolioGallerySection id="portfolio-gallery" initialCount={9} />
+              <CreatorsCarouselSection />
+              <ProcessSection />
+              <ServicesSection />
+              <InternetPresenceSection />
+              <FaqSection />
+              <InquiryFormSection />
+            </Suspense>
           </>
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Suspense fallback={null}>
+        <Footer onNavigate={handleNavigate} />
+      </Suspense>
     </div>
   );
 }

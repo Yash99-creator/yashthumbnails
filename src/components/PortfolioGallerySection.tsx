@@ -84,7 +84,10 @@ export const PortfolioGallerySection: React.FC<PortfolioGallerySectionProps> = (
                   <img
                     src={item.src}
                     alt={item.title}
+                    width={1280}
+                    height={720}
                     loading="lazy"
+                    decoding="async"
                     onError={() => setBrokenIds((prev) => ({ ...prev, [item.id]: true }))}
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-hover:brightness-105"
                   />
@@ -179,6 +182,10 @@ export const PortfolioGallerySection: React.FC<PortfolioGallerySectionProps> = (
               <img
                 src={lightboxItem.src}
                 alt={lightboxItem.title}
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

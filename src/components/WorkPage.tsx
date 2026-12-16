@@ -19,8 +19,9 @@ import { InquiryFormSection } from './InquiryFormSection';
 const SafeThumbImg: React.FC<{
   src: string;
   alt: string;
+  priority?: boolean;
   className?: string;
-}> = ({ src, alt, className = '' }) => {
+}> = ({ src, alt, priority = false, className = '' }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -35,6 +36,10 @@ const SafeThumbImg: React.FC<{
     <img
       src={src}
       alt={alt}
+      width={1280}
+      height={720}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       onError={() => setFailed(true)}
       className={`h-full w-full object-cover ${className}`}
     />
@@ -44,6 +49,7 @@ const SafeThumbImg: React.FC<{
 export const WorkPage: React.FC = () => {
   const prefersReduced = useReducedMotion();
   const [sliderVal, setSliderVal] = useState(0);
+  const rafRef = React.useRef<number>(0);
 
   const rawMouseX = useMotionValue(0);
   const rawMouseY = useMotionValue(0);
@@ -69,11 +75,15 @@ export const WorkPage: React.FC = () => {
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    rawMouseX.set(Math.max(-1, Math.min(1, nx)));
-    rawMouseY.set(Math.max(-1, Math.min(1, ny)));
+    const { clientX, clientY, currentTarget } = e;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = currentTarget.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+      rawMouseX.set(Math.max(-1, Math.min(1, nx)));
+      rawMouseY.set(Math.max(-1, Math.min(1, ny)));
+    });
   };
 
   return (

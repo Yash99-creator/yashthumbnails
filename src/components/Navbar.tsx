@@ -35,30 +35,37 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
     activePage === 'work' ? 'Work' : activeLabel === 'Work' ? 'Home' : activeLabel;
 
   useEffect(() => {
+    let rafId = 0;
+
     const checkSurface = () => {
-      const elements = document.elementsFromPoint(window.innerWidth / 2, 42);
-      const section = elements.find((el) => el.tagName === 'SECTION') as HTMLElement | undefined;
-      if (section?.id && DARK_SECTION_IDS.has(section.id)) {
-        setOverDark(true);
-        return;
-      }
-      if (section) {
-        const bg = window.getComputedStyle(section).backgroundColor;
-        const match = bg.match(/\d+/g);
-        if (match && Number(match[0]) < 80 && Number(match[1]) < 90) {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const elements = document.elementsFromPoint(window.innerWidth / 2, 42);
+        const section = elements.find((el) => el.tagName === 'SECTION') as HTMLElement | undefined;
+        if (section?.id && DARK_SECTION_IDS.has(section.id)) {
           setOverDark(true);
           return;
         }
-        setOverDark(false);
-        return;
-      }
-      setOverDark(activePage === 'home' && window.scrollY < 620);
+        if (section) {
+          const bg = window.getComputedStyle(section).backgroundColor;
+          const match = bg.match(/\d+/g);
+          if (match && Number(match[0]) < 80 && Number(match[1]) < 90) {
+            setOverDark(true);
+            return;
+          }
+          setOverDark(false);
+          return;
+        }
+        setOverDark(activePage === 'home' && window.scrollY < 620);
+      });
     };
 
     checkSurface();
     window.addEventListener('scroll', checkSurface, { passive: true });
     window.addEventListener('resize', checkSurface, { passive: true });
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', checkSurface);
       window.removeEventListener('resize', checkSurface);
     };
@@ -108,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
       {/* Desktop Centered Floating Apple Refractive Liquid Glass Pill */}
       <nav
         aria-label="Primary Navigation"
-        className={`pointer-events-auto hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 px-2 py-1.5 items-center gap-1 sm:gap-2 overflow-hidden rounded-full border border-white/30 backdrop-blur-xl backdrop-saturate-[180%] backdrop-contrast-[108%] shadow-[0_12px_28px_rgba(6,18,38,0.28),inset_0_1px_0.5px_rgba(255,255,255,0.45),inset_0_-1px_1px_rgba(255,255,255,0.12)] transition-colors duration-300 ${
+        className={`pointer-events-auto hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 px-2 py-1.5 items-center gap-1 sm:gap-2 overflow-hidden rounded-full border border-white/30 backdrop-blur-md backdrop-saturate-[180%] backdrop-contrast-[108%] shadow-[0_12px_28px_rgba(6,18,38,0.28),inset_0_1px_0.5px_rgba(255,255,255,0.45),inset_0_-1px_1px_rgba(255,255,255,0.12)] transition-colors duration-300 ${
           overDark ? 'bg-white/[0.08]' : 'bg-slate-900/[0.06]'
         }`}
       >
@@ -161,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
       <button
         type="button"
         onClick={() => setMobileOpen((prev) => !prev)}
-        className={`pointer-events-auto md:hidden fixed top-5 right-5 z-50 rounded-full p-2.5 border border-white/50 backdrop-blur-xl backdrop-saturate-[180%] transition ${
+        className={`pointer-events-auto md:hidden fixed top-5 right-5 z-50 rounded-full p-2.5 border border-white/50 backdrop-blur-md backdrop-saturate-[180%] transition ${
           overDark || mobileOpen
             ? 'bg-white/[0.12] text-white shadow-md'
             : 'bg-slate-900/[0.08] text-slate-900 shadow-md'
@@ -174,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
 
       {/* Full-Width Dark-Navy Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto md:hidden fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-[#193352]/95 px-5 pt-16 pb-6 shadow-2xl backdrop-blur-2xl">
+        <div className="pointer-events-auto md:hidden fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-[#193352]/95 px-5 pt-16 pb-6 shadow-2xl backdrop-blur-md">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => {
               const isActive = currentHighlight === link.label;
