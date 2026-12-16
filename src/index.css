@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+}
+
+.thumb-wall-left {
+  transform: perspective(1050px) rotateY(28deg);
+  transform-origin: left center;
+}
+
+.thumb-wall-right {
+  transform: perspective(1050px) rotateY(-28deg);
+  transform-origin: right center;
+}
