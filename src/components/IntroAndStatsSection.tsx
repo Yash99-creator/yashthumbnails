@@ -54,7 +54,7 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
     <section id="about-intro" className="relative bg-white">
       {/* Upper White Row (pt-20 md:pt-24, zero bottom padding so portrait sits flush on blue bar) */}
       <div className="mx-auto max-w-6xl px-6 pt-20 md:pt-24 pb-0">
-        <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 lg:gap-4">
           {/* Left Column */}
           <div className="relative pb-12 md:col-span-6 md:pb-16">
             {/* Handwritten Tagline & Curved Yellow-Gold Arrow */}
@@ -110,35 +110,35 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
             </div>
           </div>
 
-          {/* Right Column — Open Transparent Cutout Portrait */}
-          <div className="relative flex items-end justify-center md:col-span-6 md:justify-end">
+          {/* Right Column — Enlarged Open Transparent Cutout Portrait */}
+          <div className="relative flex items-end justify-center md:col-span-6 md:justify-end lg:pr-2">
             <div className="relative flex items-end justify-center">
               <img
                 src="/images/yash-photo (2) (1).png"
                 alt="Yash Verma"
-                width={420}
-                height={480}
+                width={580}
+                height={660}
                 loading="lazy"
                 decoding="async"
-                className="relative z-10 -mb-[1px] block h-auto w-[300px] sm:w-[360px] lg:w-[420px] object-contain object-bottom select-none"
+                className="relative z-10 -mb-[1px] block h-auto w-[360px] sm:w-[440px] md:w-[480px] lg:w-[540px] xl:w-[580px] max-w-none object-contain object-bottom select-none"
               />
 
               {/* 1. Photoshop (Ps) Badge (Top-Left of head) */}
-              <div className="pointer-events-none absolute top-[6%] left-[12%] z-20 flex h-12 w-12 -rotate-12 items-center justify-center rounded-2xl border border-sky-100 bg-gradient-to-br from-white to-sky-50 shadow-md">
+              <div className="pointer-events-none absolute top-[8%] -left-6 sm:-left-10 z-20 flex h-12 w-12 -rotate-12 items-center justify-center rounded-2xl border border-sky-100 bg-gradient-to-br from-white to-sky-50 shadow-md">
                 <span className="font-display text-lg font-extrabold tracking-tight text-[#0B2240]">
                   Ps
                 </span>
               </div>
 
               {/* 2. YouTube Icon Badge (Mid-Left near cheek/shoulder) */}
-              <div className="pointer-events-none absolute top-[44%] left-[4%] z-20 -rotate-12 rounded-2xl bg-[#FFE8EC] p-2.5 shadow-md">
+              <div className="pointer-events-none absolute top-[46%] -left-8 sm:-left-12 z-20 -rotate-12 rounded-2xl bg-[#FFE8EC] p-2.5 shadow-md">
                 <div className="flex h-7 w-9 items-center justify-center rounded-lg bg-[#FF0000] text-white">
                   <Play className="h-3.5 w-3.5 fill-white" />
                 </div>
               </div>
 
               {/* 3. Solid Blue Circular Experience Badge (Top-Right of head) */}
-              <div className="pointer-events-none absolute top-[2%] right-[2%] z-20 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[#3CA4F0] to-[#1D78C8] shadow-lg">
+              <div className="pointer-events-none absolute top-[2%] -right-4 sm:-right-6 z-20 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full bg-gradient-to-br from-[#3CA4F0] to-[#1D78C8] shadow-lg">
                 <svg
                   viewBox="0 0 112 112"
                   aria-hidden="true"
@@ -161,13 +161,13 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
                     </textPath>
                   </text>
                 </svg>
-                <span className="relative z-10 font-display text-2xl font-extrabold text-white">
+                <span className="relative z-10 font-display text-2xl sm:text-3xl font-extrabold text-white">
                   03
                 </span>
               </div>
 
               {/* 4. Growth Chart Badge (Mid-Right near shoulder) */}
-              <div className="pointer-events-none absolute top-[46%] right-[6%] z-20 rotate-6 rounded-2xl bg-[#EBF9EE] p-2.5 shadow-md">
+              <div className="pointer-events-none absolute top-[48%] -right-5 sm:-right-8 z-20 rotate-6 rounded-2xl bg-[#EBF9EE] p-2.5 shadow-md">
                 <BarChart3 className="h-7 w-7 text-[#16A34A]" strokeWidth={2.2} />
               </div>
             </div>
