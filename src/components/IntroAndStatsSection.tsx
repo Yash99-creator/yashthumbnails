@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BarChart3, Play } from 'lucide-react';
+import { ArrowRight, Play, TrendingUp } from 'lucide-react';
 
 function useCountUp(target: number, active: boolean, duration = 1200) {
   const [val, setVal] = useState(0);
@@ -52,42 +52,35 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
 
   return (
     <section id="about-intro" className="relative bg-white">
-      {/* Upper White Row (pt-20 md:pt-24, zero bottom padding so portrait sits flush on blue bar) */}
-      <div className="mx-auto max-w-6xl px-6 pt-20 md:pt-24 pb-0">
-        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 lg:gap-4">
-          {/* Left Column */}
-          <div className="relative pb-12 md:col-span-6 md:pb-16">
-            {/* Handwritten Tagline & Curved Yellow-Gold Arrow */}
-            <div className="relative mb-2 flex items-end justify-end pr-2 sm:pr-6">
-              <svg
-                width="54"
-                height="44"
-                viewBox="0 0 54 44"
-                fill="none"
-                aria-hidden="true"
-                className="mr-1 translate-y-4 text-[#F2C94C]"
-              >
-                <path
-                  d="M6 38 C20 34, 34 22, 42 7 M42 7 L34 10 M42 7 L45 15"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+      {/* Upper White Intro Block */}
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6">
+        <div className="grid items-center gap-10 md:grid-cols-12">
+          {/* Left Bio + Dual CTAs */}
+          <div className="md:col-span-7">
+            {/* Handwritten annotation */}
+            <div className="mb-1 flex items-center gap-1 pl-28 sm:pl-40">
               <span
-                className="text-xl sm:text-2xl font-medium italic leading-tight text-[#3498DB] -rotate-6 inline-block"
+                className="text-xl sm:text-2xl font-bold text-[#2B8AE8] -rotate-6 inline-block"
                 style={{ fontFamily: '"Caveat", cursive' }}
               >
                 aka yashthumbnails
               </span>
+              <svg width="28" height="24" viewBox="0 0 28 24" fill="none" className="text-[#2B8AE8]">
+                <path
+                  d="M4 4 C10 10, 12 16, 10 20 M10 20 L6 16 M10 20 L15 17"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
 
-            <h2 className="font-display text-4xl font-bold tracking-tight text-[#141A24] lg:text-[52px] leading-[1.1]">
+            <h2 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
               Yo, I&apos;m Yash Verma
             </h2>
 
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-[#3E4C5E]">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               I help YouTube creators design click-worthy thumbnails, craft creative edits, and
               grow their channels.
             </p>
@@ -96,13 +89,13 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
               <button
                 type="button"
                 onClick={onOpenWork}
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-[#4BA8FF] to-[#1E7CE0] px-7 py-3 font-medium text-white shadow-[0_6px_18px_rgba(30,124,224,0.3)] transition hover:brightness-110 cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-[#49A5F5] to-[#1D7EDB] px-7 py-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(29,126,219,0.32)] transition hover:brightness-110 cursor-pointer"
               >
                 My Work
               </button>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D5DCE6] bg-white px-7 py-3 font-medium text-[#141A24] transition hover:border-[#3498DB] hover:text-[#1E7CE0]"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#2B8AE8] hover:text-[#1D7EDB]"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowRight className="h-4 w-4" />
@@ -110,74 +103,56 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
             </div>
           </div>
 
-          {/* Right Column — Enlarged Open Transparent Cutout Portrait */}
-          <div className="relative flex items-end justify-center md:col-span-6 md:justify-end lg:pr-2">
-            <div className="relative flex items-end justify-center">
-              <img
-                src="/images/yash-photo (2) (1).png"
-                alt="Yash Verma"
-                width={580}
-                height={660}
-                loading="lazy"
-                decoding="async"
-                className="relative z-10 -mb-[1px] block h-auto w-[360px] sm:w-[440px] md:w-[480px] lg:w-[540px] xl:w-[580px] max-w-none object-contain object-bottom select-none"
-              />
-
-              {/* 1. Photoshop (Ps) Badge (Top-Left of head) */}
-              <div className="pointer-events-none absolute top-[8%] -left-6 sm:-left-10 z-20 flex h-12 w-12 -rotate-12 items-center justify-center rounded-2xl border border-sky-100 bg-gradient-to-br from-white to-sky-50 shadow-md">
-                <span className="font-display text-lg font-extrabold tracking-tight text-[#0B2240]">
-                  Ps
-                </span>
+          {/* Right Creator Portrait & Floating Tool Badges */}
+          <div className="relative flex justify-center md:col-span-5">
+            <div className="relative h-64 w-64 sm:h-72 sm:w-72 flex items-center justify-center">
+              {/* Circular Portrait Photo */}
+              <div className="h-52 w-52 sm:h-60 sm:w-60 overflow-hidden rounded-full bg-[#CFE4FA] border-4 border-white shadow-xl">
+                <img
+                  src="/images/yash-photo.png"
+                  alt="Yash Verma"
+                  width={240}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
 
-              {/* 2. YouTube Icon Badge (Mid-Left near cheek/shoulder) */}
-              <div className="pointer-events-none absolute top-[46%] -left-8 sm:-left-12 z-20 -rotate-12 rounded-2xl bg-[#FFE8EC] p-2.5 shadow-md">
-                <div className="flex h-7 w-9 items-center justify-center rounded-lg bg-[#FF0000] text-white">
-                  <Play className="h-3.5 w-3.5 fill-white" />
+              {/* Floating Ps Badge */}
+              <div className="absolute top-6 left-2 z-20 flex h-11 w-11 -rotate-12 items-center justify-center rounded-xl bg-[#001E36] border-2 border-[#31A8FF] font-display text-sm font-extrabold text-[#31A8FF] shadow-lg">
+                Ps
+              </div>
+
+              {/* Floating YouTube Badge */}
+              <div className="absolute bottom-14 left-0 z-20 flex h-10 w-12 -rotate-6 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
+                <Play className="h-4 w-4 fill-white" />
+              </div>
+
+              {/* Floating Circular Experience Seal */}
+              <div className="absolute top-2 right-0 z-20 flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-[#2B8AE8]/50 bg-[#EBF5FF] text-center shadow-md">
+                <div>
+                  <div className="font-display text-lg font-extrabold leading-none text-[#1D7EDB]">
+                    03+
+                  </div>
+                  <div className="text-[8px] font-bold uppercase tracking-wider text-[#153762]">
+                    Years Exp
+                  </div>
                 </div>
               </div>
 
-              {/* 3. Solid Blue Circular Experience Badge (Top-Right of head) */}
-              <div className="pointer-events-none absolute top-[2%] -right-4 sm:-right-6 z-20 flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full bg-gradient-to-br from-[#3CA4F0] to-[#1D78C8] shadow-lg">
-                <svg
-                  viewBox="0 0 112 112"
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite]"
-                >
-                  <defs>
-                    <path
-                      id="expCirclePath"
-                      d="M 56, 56 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0"
-                    />
-                  </defs>
-                  <text
-                    fill="#FFFFFF"
-                    fontSize="9.2"
-                    fontWeight="600"
-                    letterSpacing="1.65"
-                  >
-                    <textPath href="#expCirclePath" startOffset="0%">
-                      Year Experience • Year Experience •
-                    </textPath>
-                  </text>
-                </svg>
-                <span className="relative z-10 font-display text-2xl sm:text-3xl font-extrabold text-white">
-                  03
-                </span>
-              </div>
-
-              {/* 4. Growth Chart Badge (Mid-Right near shoulder) */}
-              <div className="pointer-events-none absolute top-[48%] -right-5 sm:-right-8 z-20 rotate-6 rounded-2xl bg-[#EBF9EE] p-2.5 shadow-md">
-                <BarChart3 className="h-7 w-7 text-[#16A34A]" strokeWidth={2.2} />
+              {/* Floating Growth Badge */}
+              <div className="absolute bottom-10 right-2 z-20 flex h-11 w-11 rotate-6 items-center justify-center rounded-xl bg-white border border-slate-200 text-emerald-500 shadow-lg">
+                <TrendingUp className="h-5 w-5" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Blue Stats Bar Directly Underneath (Flush with bottom of cutout) */}
-      <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6" ref={statsRef}>
-        <div className="grid grid-cols-1 gap-6 rounded-t-3xl bg-gradient-to-r from-[#2D8FE5] via-[#1C7CD6] to-[#1164B8] px-8 py-8 text-center text-white shadow-[0_20px_50px_rgba(17,100,184,0.3)] sm:grid-cols-3">
+      {/* Overlapping Bright Blue Stats Pill Bar straddling White & Navy */}
+      <div className="relative z-20 mx-auto -mt-14 max-w-5xl px-4 sm:px-6" ref={statsRef}>
+        <div className="grid grid-cols-1 gap-6 rounded-3xl bg-gradient-to-r from-[#2891EC] via-[#1C7EDB] to-[#0C69C4] px-8 py-7 text-center text-white shadow-[0_20px_50px_rgba(12,105,196,0.35)] sm:grid-cols-3">
           <div>
             <div className="font-display text-3xl sm:text-4xl font-extrabold">{clicks}M+</div>
             <div className="mt-1 text-xs sm:text-sm font-medium text-sky-100">
@@ -200,7 +175,7 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
       </div>
 
       {/* Lower Navy Extension Spacer */}
-      <div className="-mt-12 h-12 bg-[#153762]" />
+      <div className=" -mt-14 h-14 bg-[#153762]" />
     </section>
   );
 };
