@@ -1,6 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -10,10 +9,10 @@ import {
 import { ArrowUpRight, CheckCircle2, Heart, ThumbsUp, TrendingUp } from 'lucide-react';
 import {
   CASE_STUDIES,
-  PITCH_SLIDER_STAGES,
   WALL_OF_LOVE_COMMENTS,
 } from '../data/workData';
 import { PortfolioGallerySection } from './PortfolioGallerySection';
+import { ClosingConvinceSection } from './ClosingConvinceSection';
 import { InquiryFormSection } from './InquiryFormSection';
 
 const SafeThumbImg: React.FC<{
@@ -48,7 +47,6 @@ const SafeThumbImg: React.FC<{
 
 export const WorkPage: React.FC = () => {
   const prefersReduced = useReducedMotion();
-  const [sliderVal, setSliderVal] = useState(0);
   const rafRef = React.useRef<number>(0);
 
   const rawMouseX = useMotionValue(0);
@@ -63,15 +61,6 @@ export const WorkPage: React.FC = () => {
   const pRightY = useTransform(smoothY, [-1, 1], [-10, 10]);
   const pBottomX = useTransform(smoothX, [-1, 1], [-10, 10]);
   const pBottomY = useTransform(smoothY, [-1, 1], [10, -10]);
-
-  const pitchStageIndex = useMemo(() => {
-    if (sliderVal >= 98) return 5;
-    if (sliderVal >= 78) return 4;
-    if (sliderVal >= 58) return 3;
-    if (sliderVal >= 38) return 2;
-    if (sliderVal >= 18) return 1;
-    return 0;
-  }, [sliderVal]);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReduced) return;
@@ -397,78 +386,7 @@ export const WorkPage: React.FC = () => {
       </section>
 
       {/* 4. INTERACTIVE PITCH SLIDER */}
-      <section className="relative overflow-hidden bg-white py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(25,51,82,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(25,51,82,0.08) 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-            transform: 'perspective(900px) rotateX(18deg) scale(1.15)',
-            transformOrigin: 'center bottom',
-          }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            ⚠️ Warning: This Slider Might Convince You to Work With Me
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-neutral-600">
-            (Side effects include better thumbnails and a solid creative collab.)
-          </p>
-
-          <div className="mt-10 rounded-3xl bg-black p-8 md:p-14 text-white shadow-2xl">
-            <div className="min-h-[160px] flex flex-col items-center justify-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={pitchStageIndex}
-                  initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="space-y-6"
-                >
-                  <p className="font-display text-xl sm:text-2xl md:text-3xl font-bold leading-snug text-white">
-                    &ldquo;{PITCH_SLIDER_STAGES[pitchStageIndex]}&rdquo;
-                  </p>
-
-                  {sliderVal >= 98 && (
-                    <div className="flex flex-col items-center gap-4 pt-2">
-                      <div className="-rotate-2 rounded-2xl border border-white/15 bg-neutral-900 px-5 py-3 text-sm font-medium text-sky-300 shadow-lg">
-                        😎 &ldquo;Me waiting for your video brief in my inbox.&rdquo;
-                      </div>
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center rounded-full bg-[#3898EC] px-8 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(56,152,236,0.45)] transition hover:bg-sky-400"
-                      >
-                        Let&apos;s work
-                      </a>
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="mt-10">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={sliderVal}
-                onChange={(e) => setSliderVal(Number(e.target.value))}
-                aria-label="Convince slider"
-                className="w-full accent-[#3898EC] cursor-pointer"
-              />
-              <div className="mt-2.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-neutral-400">
-                <span>Hard Sell</span>
-                <span className="text-[#3898EC]">{sliderVal}%</span>
-                <span>More Hard Sell</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ClosingConvinceSection />
 
       {/* 5. WALL OF LOVE */}
       <section className="bg-[#1E4068] py-20 text-white">
