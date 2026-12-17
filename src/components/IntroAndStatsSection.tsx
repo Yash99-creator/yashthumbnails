@@ -114,7 +114,7 @@ export const IntroAndStatsSection: React.FC<IntroAndStatsSectionProps> = ({ onOp
           <div className="relative flex items-end justify-center md:col-span-6 md:justify-end">
             <div className="relative flex items-end justify-center">
               <img
-                src="/images/yash-cutout.png"
+                src="/images/yash-photo (2) (1).png"
                 alt="Yash Verma"
                 width={420}
                 height={480}
