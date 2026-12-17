@@ -32,6 +32,11 @@ const FaqSection = lazy(() =>
 const InquiryFormSection = lazy(() =>
   import('./components/InquiryFormSection').then((m) => ({ default: m.InquiryFormSection }))
 );
+const ClosingConvinceSection = lazy(() =>
+  import('./components/ClosingConvinceSection').then((m) => ({
+    default: m.ClosingConvinceSection,
+  }))
+);
 const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
@@ -112,6 +117,7 @@ export function App() {
               <InternetPresenceSection />
               <FaqSection />
               <InquiryFormSection />
+              <ClosingConvinceSection />
             </Suspense>
           </>
         )}
