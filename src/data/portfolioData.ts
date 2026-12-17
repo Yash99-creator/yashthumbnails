@@ -1,12 +1,12 @@
 export const PORTFOLIO_LINKS = [
   {
     id: 'yash-studio',
-    label: 'Thumbnail & Creative Portfolio',
-    brand: 'Yash Studio',
+    label: 'UI/UX Design Portfolio',
+    brand: 'UI/UX Design Portfolio',
     url: 'https://yashstudio-six.vercel.app/',
     description:
-      'High-CTR 16:9 YouTube thumbnail concepts, visual hooks, and before/after packaging breakdowns.',
-    badge: 'Thumbnails',
+      'User interfaces, web and mobile layouts, interactive prototypes, and clean 3D portfolio design systems.',
+    badge: 'UI/UX DESIGNS',
     accent: 'from-sky-500/20 to-blue-600/20 border-sky-400/30 text-sky-300',
   },
   {
