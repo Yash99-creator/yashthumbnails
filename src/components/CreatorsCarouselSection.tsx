@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface CreatorTestimonial {
@@ -54,6 +54,9 @@ const CREATORS: CreatorTestimonial[] = [
   },
 ];
 
+// Extended track allows smooth 3-card sliding across all 4 start indices (0..3) on desktop
+const SLIDE_TRACK: CreatorTestimonial[] = [...CREATORS, CREATORS[0], CREATORS[1]];
+
 const CreatorAvatar: React.FC<{ src: string; name: string; initials: string }> = ({
   src,
   name,
@@ -85,6 +88,15 @@ const CreatorAvatar: React.FC<{ src: string; name: string; initials: string }> =
 
 export const CreatorsCarouselSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + CREATORS.length) % CREATORS.length);
@@ -94,9 +106,7 @@ export const CreatorsCarouselSection: React.FC = () => {
     setActiveIndex((prev) => (prev + 1) % CREATORS.length);
   };
 
-  const visibleCreators = [0, 1, 2].map(
-    (offset) => CREATORS[(activeIndex + offset) % CREATORS.length]
-  );
+  const stepPercent = isDesktop ? 100 / 3 : 100;
 
   return (
     <section id="work" className="bg-[#193A5E] py-20 text-white">
@@ -111,39 +121,44 @@ export const CreatorsCarouselSection: React.FC = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous creator"
-            className="hidden md:flex absolute -left-5 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-lg transition hover:scale-105 cursor-pointer"
+            className="hidden md:flex absolute -left-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-lg transition hover:scale-105 cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          {/* 3-Card Row on Desktop, Active Card on Mobile */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {visibleCreators.map((creator, idx) => (
-              <article
-                key={`${creator.id}-${activeIndex}`}
-                className={`${
-                  idx > 0 ? 'hidden md:flex' : 'flex'
-                } flex-col rounded-2xl bg-white p-6 text-left shadow-xl`}
-              >
-                <div className="flex items-center gap-3.5">
-                  <CreatorAvatar
-                    src={creator.avatar}
-                    name={creator.name}
-                    initials={creator.initials}
-                  />
-                  <div className="min-w-0">
-                    <h3 className="font-display text-lg font-bold leading-snug text-[#141A24]">
-                      {creator.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[#5A6778] truncate">
-                      {creator.handle} • {creator.subscribers}
-                    </p>
-                  </div>
-                </div>
+          {/* Overflow-Hidden Sliding Viewport */}
+          <div className="overflow-hidden py-4 -my-4">
+            <div
+              className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{ transform: `translateX(-${activeIndex * stepPercent}%)` }}
+            >
+              {SLIDE_TRACK.map((creator, idx) => (
+                <div
+                  key={`${creator.id}-${idx}`}
+                  className="w-full shrink-0 px-3 md:w-1/3"
+                >
+                  <article className="flex h-full flex-col rounded-2xl bg-white p-6 text-left shadow-xl">
+                    <div className="flex items-center gap-3.5">
+                      <CreatorAvatar
+                        src={creator.avatar}
+                        name={creator.name}
+                        initials={creator.initials}
+                      />
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-bold leading-snug text-[#141A24]">
+                          {creator.name}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[#5A6778] truncate">
+                          {creator.handle} • {creator.subscribers}
+                        </p>
+                      </div>
+                    </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#3E4C5E]">{creator.quote}</p>
-              </article>
-            ))}
+                    <p className="mt-4 text-sm leading-relaxed text-[#3E4C5E]">{creator.quote}</p>
+                  </article>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Right Circular Navigation Arrow */}
@@ -151,18 +166,18 @@ export const CreatorsCarouselSection: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next creator"
-            className="hidden md:flex absolute -right-5 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-lg transition hover:scale-105 cursor-pointer"
+            className="hidden md:flex absolute -right-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-lg transition hover:scale-105 cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          {/* Mobile/Tablet Dot Indicators & Quick Arrows */}
-          <div className="mt-6 flex items-center justify-center gap-4 md:hidden">
+          {/* Dot Indicators & Mobile Quick Arrows */}
+          <div className="mt-7 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous creator"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-md cursor-pointer"
+              className="flex md:hidden h-9 w-9 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-md cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -175,7 +190,7 @@ export const CreatorsCarouselSection: React.FC = () => {
                   onClick={() => setActiveIndex(i)}
                   aria-label={`Show ${creator.name}`}
                   className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    i === activeIndex ? 'w-7 bg-[#3898EC]' : 'w-2.5 bg-white/40'
+                    i === activeIndex ? 'w-7 bg-[#3898EC]' : 'w-2.5 bg-white/40 hover:bg-white/65'
                   }`}
                 />
               ))}
@@ -185,7 +200,7 @@ export const CreatorsCarouselSection: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next creator"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-md cursor-pointer"
+              className="flex md:hidden h-9 w-9 items-center justify-center rounded-full bg-white text-[#193A5E] shadow-md cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
